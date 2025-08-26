@@ -13,7 +13,7 @@ export const checkAuth = (...authRoles: string[]) => async (req: Request, res: R
         const accessToken = req.headers.authorization;
 
         if (!accessToken) {
-            throw new AppError(403, "No Token Recieved")
+            throw new AppError(403, "No Token Received")
         }
 
 
@@ -38,6 +38,7 @@ export const checkAuth = (...authRoles: string[]) => async (req: Request, res: R
         next()
 
     } catch (error) {
+        // eslint-disable-next-line no-console
         console.log("jwt error", error);
         next(error)
     }
